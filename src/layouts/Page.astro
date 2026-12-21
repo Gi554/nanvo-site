@@ -1,0 +1,42 @@
+---
+import titres from "../polices/unbounded-latin-wght-normal.woff2?url";
+import "../styles/base.css";
+
+interface Props {
+  titre: string;
+  description: string;
+}
+const { titre, description } = Astro.props;
+const adresse = Astro.site && new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#A80F4E" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_BJ" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    {
+      adresse && (
+        <>
+          <link rel="canonical" href={adresse} />
+          <meta property="og:url" content={adresse} />
+          <meta property="og:image" content={new URL("/partage.png", Astro.site)} />
+        </>
+      )
+    }
+    <link rel="icon" href="/icones/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icones/icone-app-apple-180.png" />
+    <link rel="preload" href={titres} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="saut" href="#contenu">Aller au contenu</a>
+    <slot />
+  </body>
+</html>
