@@ -17,6 +17,7 @@ npm run build      # fabriquer le site dans dist/
 - Chaque partie de la page : `src/composants/`
 - Les couleurs, polices et boutons de la charte : `src/styles/base.css`
 - Les écrans de l'application : `src/images/ecrans/`
+- Le film de quinze secondes : `video/film.html`. Ouvrir `video/film.html?jouer` pour le voir, `?jouer&haut` pour la version téléphone, puis suivre `video/rendre.cjs` pour refaire les fichiers de `public/film/`
 
 ## Réglages au moment de fabriquer le site
 
