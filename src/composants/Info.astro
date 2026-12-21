@@ -1,0 +1,17 @@
+---
+import { responsable } from "../donnees/responsable";
+
+interface Props {
+  nom: string;
+  /** Ce qu'il faut écrire, montré tant que l'information manque. */
+  quoi: string;
+}
+const { nom, quoi } = Astro.props;
+const valeur = responsable[nom];
+---
+
+{valeur ? nom === "email" ? <a href={`mailto:${valeur}`}>{valeur}</a> : valeur : <mark>à compléter : {quoi}</mark>}
+
+<style>
+  mark { background: var(--mais); color: var(--nuit); padding: 0.1em 0.4em; border-radius: 0.35em; font-weight: 700; }
+</style>
