@@ -14,6 +14,7 @@ npm run build      # fabriquer le site dans dist/
 ## Où changer quoi
 
 - Les questions et les trois étapes : `src/donnees/`
+- Le nom de la société, l’e-mail de l’équipe et les durées des pages légales : `src/donnees/responsable.ts`. Avec `ADRESSE_SITE`, le site refuse d’être fabriqué tant qu’il en manque.
 - Chaque partie de la page : `src/composants/`
 - Les couleurs, polices et boutons de la charte : `src/styles/base.css`
 - Les écrans de l'application : `src/images/ecrans/`
