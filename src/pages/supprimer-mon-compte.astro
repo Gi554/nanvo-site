@@ -1,0 +1,59 @@
+---
+import Info from "../composants/Info.astro";
+import Texte from "../layouts/Texte.astro";
+---
+
+<Texte
+  titre="Supprimer mon compte"
+  description="Comment supprimer votre compte Nanvo, avec ou sans l’application, et ce qui est effacé."
+>
+  <Fragment slot="chapeau">
+    Vous pouvez supprimer votre compte Nanvo vous-même dans l’application, ou nous écrire si vous ne l’avez plus.
+  </Fragment>
+
+  <h2>Avec l’application</h2>
+  <ol>
+    <li>Ouvrez Nanvo, puis <strong>Profil</strong>.</li>
+    <li>Tout en bas, touchez <strong>Supprimer mon compte</strong>.</li>
+    <li>Entrez votre mot de passe et confirmez.</li>
+  </ol>
+  <p>La suppression est immédiate et définitive.</p>
+
+  <h2>Sans l’application</h2>
+  <p>
+    Écrivez à <Info nom="email" quoi="adresse e-mail de l’équipe" /> avec le numéro de votre compte. L’équipe vérifie
+    d’abord que ce compte est bien à vous, puis vous répond sous <Info nom="delaiReponse" quoi="délai" />.
+  </p>
+  <p>N’écrivez jamais votre mot de passe ni un code secret. L’équipe Nanvo ne vous les demandera pas.</p>
+
+  <h2>Avant de supprimer</h2>
+  <p>Pour que personne ne perde d’argent, il faut d’abord&nbsp;:</p>
+  <ul>
+    <li>retirer toute votre épargne, y compris celle de vos objectifs&nbsp;;</li>
+    <li>attendre la fin de vos paiements et de vos retraits en cours&nbsp;;</li>
+    <li>finir les tontines déjà démarrées, et fermer celles que vous organisez.</li>
+  </ul>
+  <p>L’application vous montre ce qu’il reste à régler.</p>
+
+  <h2>Ce qui est effacé</h2>
+  <ul>
+    <li>votre nom, votre numéro et votre e-mail sur votre compte&nbsp;;</li>
+    <li>votre date de naissance et votre métier&nbsp;;</li>
+    <li>votre mot de passe et votre code de retrait&nbsp;;</li>
+    <li>votre adresse internet et le type de votre téléphone dans vos connexions&nbsp;;</li>
+    <li>votre fiche chez Brevo, notre service de SMS et d’e-mails.</li>
+  </ul>
+
+  <h2>Ce que Nanvo garde à part</h2>
+  <ul>
+    <li>
+      L’historique de vos paiements, avec votre nom, votre numéro et votre e-mail pour pouvoir le relier à vous, pendant{" "}
+      <Info nom="dureeHistorique" quoi="durée" />.
+    </li>
+    <li>Votre pièce d’identité, chiffrée, pendant <Info nom="dureePieces" quoi="durée" />.</li>
+  </ul>
+  <p>
+    Nanvo les garde pour répondre à ses obligations. Vous pourrez créer un nouveau compte avec le même numéro. Pour en
+    savoir plus, lisez <a href="/confidentialite">Vos données chez Nanvo</a>.
+  </p>
+</Texte>

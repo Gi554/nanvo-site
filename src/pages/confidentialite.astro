@@ -1,0 +1,125 @@
+---
+import Info from "../composants/Info.astro";
+import Texte from "../layouts/Texte.astro";
+---
+
+<Texte
+  titre="Vos données chez Nanvo"
+  description="Ce que l’application Nanvo garde sur vous, pourquoi, qui peut le voir et comment le faire effacer."
+>
+  <Fragment slot="chapeau">
+    Ce que l’application Nanvo garde sur vous, pourquoi, qui peut le voir, et comment le faire effacer.
+  </Fragment>
+
+  <h2>Qui est responsable</h2>
+  <p>
+    Nanvo est un service de <Info nom="societe" quoi="nom de la société" />, RCCM <Info nom="rccm" quoi="numéro" />,{" "}
+    <Info nom="adresse" quoi="adresse" />. Pour toute question sur vos données, écrivez à{" "}
+    <Info nom="email" quoi="adresse e-mail de l’équipe" />.
+  </p>
+
+  <h2>Ce que Nanvo garde, et pourquoi</h2>
+  <dl>
+    <div>
+      <dt>Votre numéro, votre nom et votre e-mail</dt>
+      <dd>Pour ouvrir votre compte, vous envoyer vos codes et vous répondre. L’e-mail n’est pas obligatoire.</dd>
+    </div>
+    <div>
+      <dt>Votre mot de passe et votre code de retrait</dt>
+      <dd>Pour protéger votre argent. Ils sont transformés avant d’être gardés&nbsp;: même l’équipe ne peut pas les lire.</dd>
+    </div>
+    <div>
+      <dt>Votre réseau Mobile Money, vos pièces posées, vos retraits, vos objectifs et vos tontines</dt>
+      <dd>Pour tenir le compte de votre argent et l’envoyer au bon endroit.</dd>
+    </div>
+    <div>
+      <dt>Votre pièce d’identité</dt>
+      <dd>Pour vérifier que personne ne se fait passer pour vous. La photo est chiffrée.</dd>
+    </div>
+    <div>
+      <dt>Votre date de naissance et votre métier</dt>
+      <dd>Pour estimer votre retraite et calculer ce que Nanvo garde sur un retrait. Vous pouvez ne pas les donner.</dd>
+    </div>
+    <div>
+      <dt>Votre adresse internet (IP) et le type de votre téléphone</dt>
+      <dd>Pour protéger vos connexions et repérer un accès anormal.</dd>
+    </div>
+    <div>
+      <dt>Les messages que vous écrivez à l’équipe</dt>
+      <dd>Pour vous répondre.</dd>
+    </div>
+  </dl>
+
+  <h2>Ce que l’application ne fait pas</h2>
+  <ul>
+    <li>Elle ne lit ni vos contacts, ni vos SMS, ni votre position.</li>
+    <li>Elle n’affiche pas de publicité et ne vous suit pas dans les autres applications.</li>
+    <li>Elle ouvre l’appareil photo ou vos photos seulement quand vous envoyez votre pièce d’identité.</li>
+    <li>Votre empreinte reste dans votre téléphone. Nanvo ne la reçoit jamais.</li>
+    <li>L’heure de votre rappel quotidien reste aussi dans votre téléphone.</li>
+  </ul>
+  <p>Nanvo ne vend pas vos données. Ce site n’utilise pas de cookies.</p>
+
+  <h2>Qui peut les voir</h2>
+  <dl>
+    <div>
+      <dt>L’équipe Nanvo</dt>
+      <dd>Seulement les personnes autorisées, pour vérifier une pièce d’identité, traiter un retrait ou vous aider.</dd>
+    </div>
+    <div>
+      <dt>Les membres de vos tontines</dt>
+      <dd>Ils peuvent voir votre nom, votre numéro et l’état de vos parts dans la tontine.</dd>
+    </div>
+    <div>
+      <dt>FeexPay</dt>
+      <dd>Notre prestataire de paiement reçoit votre numéro, le montant, et votre nom et votre e-mail s’ils sont remplis.</dd>
+    </div>
+    <div>
+      <dt>Brevo</dt>
+      <dd>Ce service, basé en France, envoie nos SMS et nos e-mails. Il reçoit votre numéro, votre nom et votre e-mail.</dd>
+    </div>
+    <div>
+      <dt>Notre hébergeur</dt>
+      <dd>Les données sont gardées sur un serveur loué chez <Info nom="hebergeur" quoi="nom de l’hébergeur et pays" />.</dd>
+    </div>
+    <div>
+      <dt>Les personnes à qui vous montrez votre carnet ou votre preuve d’épargne</dt>
+      <dd>
+        Seulement si vous le décidez. Un carnet partagé montre votre nom, votre date de naissance et vos chiffres. Vous
+        choisissez sa durée et vous pouvez l’arrêter.
+      </dd>
+    </div>
+  </dl>
+  <p>Nanvo peut aussi devoir répondre à une autorité, quand la loi l’y oblige.</p>
+
+  <h2>Combien de temps</h2>
+  <p>
+    Vos données sont gardées tant que votre compte existe. Après sa suppression, Nanvo garde à part l’historique de vos
+    paiements et de quoi le relier à vous pendant <Info nom="dureeHistorique" quoi="durée" />, et votre pièce d’identité
+    pendant <Info nom="dureePieces" quoi="durée" />, pour répondre à ses obligations.
+  </p>
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous pouvez voir vos données, les faire corriger, vous opposer à leur usage ou les faire effacer. La loi béninoise le
+    prévoit, dans le Code du numérique.
+  </p>
+  <ul>
+    <li>Dans l’application, ouvrez votre profil pour voir et modifier vos informations.</li>
+    <li>Pour tout effacer, suivez la page <a href="/supprimer-mon-compte">Supprimer mon compte</a>.</li>
+    <li>
+      Pour le reste, écrivez à <Info nom="email" quoi="adresse e-mail de l’équipe" />. Réponse sous{" "}
+      <Info nom="delaiReponse" quoi="délai" />.
+    </li>
+  </ul>
+  <p>
+    Si la réponse ne vous convient pas, vous pouvez saisir l’Autorité de protection des données à caractère personnel
+    (APDP) du Bénin.
+  </p>
+
+  <h2>Âge minimum</h2>
+  <p>Il faut avoir au moins <Info nom="ageMinimum" quoi="âge" /> pour ouvrir un compte.</p>
+
+  <h2>Si cette page change</h2>
+  <p>La nouvelle version est publiée ici, avec sa date.</p>
+</Texte>

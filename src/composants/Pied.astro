@@ -5,8 +5,14 @@ import Logo from "./Logo.astro";
 <footer>
   <div class="cadre">
     <Logo nom="nanvo" />
-    <p>Les noms et les montants montrés sur les écrans sont des exemples.</p>
-    <p>© {new Date().getFullYear()} Nanvo</p>
+    <nav aria-label="Informations">
+      <a href="/confidentialite">Confidentialité</a>
+      <a href="/supprimer-mon-compte">Supprimer mon compte</a>
+    </nav>
+    <p>
+      Les noms et les montants montrés sur les écrans sont des exemples.<br />
+      © {new Date().getFullYear()} Nanvo
+    </p>
   </div>
 </footer>
 
@@ -20,5 +26,6 @@ import Logo from "./Logo.astro";
     gap: 1.5rem 3rem;
     padding-block: 3rem;
   }
+  nav { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; font-weight: 600; }
   p { font-size: 0.95rem; color: var(--dragee); }
 </style>
