@@ -1,0 +1,95 @@
+---
+import afficheHaut from "../images/film-haut.webp";
+import afficheLarge from "../images/film-large.webp";
+---
+
+<section id="film" class="cadre" aria-label="Nanvo en quinze secondes">
+  <video
+    data-large="/film/nanvo-large.mp4"
+    data-haut="/film/nanvo-haut.mp4"
+    data-affiche-large={afficheLarge.src}
+    data-affiche-haut={afficheHaut.src}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-label="Film sans son. Une pièce tombe, on la pose avec le téléphone, l’épargne grandit, puis la tontine tourne d’une personne à l’autre."
+  ></video>
+  <button type="button" aria-label="Lire le film">
+    <svg viewBox="0 0 24 24" width="22" aria-hidden="true">
+      <path class="lire" d="M7 4v16l13-8z"></path>
+      <path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
+    </svg>
+  </button>
+</section>
+
+<script>
+  // Le film se charge seulement quand on arrive dessus, et s'arrête quand on le quitte.
+  const film = document.querySelector<HTMLVideoElement>("#film video")!;
+  const bouton = document.querySelector<HTMLButtonElement>("#film button")!;
+  const haut = matchMedia("(max-width: 47.99rem)");
+  const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const economie = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  let voulu = !calme && !economie;
+  let visible = false;
+
+  const suivre = () => {
+    if (voulu && visible) film.play().catch(() => {});
+    else film.pause();
+  };
+  const choisir = () => {
+    film.src = (haut.matches ? film.dataset.haut : film.dataset.large)!;
+    film.poster = (haut.matches ? film.dataset.afficheHaut : film.dataset.afficheLarge)!;
+    suivre();
+  };
+  const montrer = () => {
+    bouton.classList.toggle("joue", !film.paused);
+    bouton.setAttribute("aria-label", film.paused ? "Lire le film" : "Mettre le film en pause");
+  };
+
+  film.addEventListener("play", montrer);
+  film.addEventListener("pause", montrer);
+  haut.addEventListener("change", choisir);
+  bouton.addEventListener("click", () => {
+    voulu = film.paused;
+    suivre();
+  });
+  choisir();
+  new IntersectionObserver(
+    ([entree]) => {
+      visible = entree.isIntersecting;
+      suivre();
+    },
+    { threshold: 0.35 },
+  ).observe(film);
+</script>
+
+<style>
+  section { position: relative; padding-block: 6rem; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 2.5rem; background: var(--bissap); object-fit: cover; }
+  button {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 7.5rem;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--coton);
+    color: var(--nuit);
+    cursor: pointer;
+  }
+  button:hover { background: var(--mais); }
+  button:focus-visible { border-radius: 50%; outline-color: var(--nuit); }
+  svg { fill: currentColor; }
+  .pause, .joue .lire { display: none; }
+  .joue .pause { display: block; }
+
+  @media (max-width: 47.99rem) {
+    section { padding-block: 3.5rem; }
+    video { aspect-ratio: 4 / 5; border-radius: 1.75rem; }
+    button { right: 1rem; bottom: 4.5rem; }
+  }
+</style>
