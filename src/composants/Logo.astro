@@ -1,0 +1,32 @@
+---
+interface Props {
+  /** À renseigner quand le logo n'est pas déjà dans un lien nommé. */
+  nom?: string;
+}
+const { nom } = Astro.props;
+const acces = nom ? ({ role: "img", "aria-label": nom } as const) : ({ "aria-hidden": "true" } as const);
+---
+
+<svg viewBox="0 0 1252 240" {...acces}>
+  <g fill="currentColor" fill-rule="evenodd">
+    <path d="M0 240V0H120A120 120 0 0 1 240 120V240H176V120A56 56 0 0 0 64 120V240Z"></path>
+    <path d="M500 0V240H380A120 120 0 0 1 380 0ZM380 64A56 56 0 0 0 380 176A56 56 0 0 0 380 64Z"></path>
+    <path d="M520 240V0H640A120 120 0 0 1 760 120V240H696V120A56 56 0 0 0 584 120V240Z"></path>
+    <path d="M766 0H838L886 138L934 0H1006L919 240H853Z"></path>
+    <path
+      d="M1132 0A120 120 0 0 1 1132 240A120 120 0 0 1 1132 0ZM1132 64A56 56 0 0 0 1132 176A56 56 0 0 0 1132 64Z"
+    ></path>
+  </g>
+  <circle cx="120" cy="200" r="40" fill="var(--mais)"></circle>
+</svg>
+
+<style>
+  svg {
+    display: block;
+    width: 8.2rem;
+    aspect-ratio: 1252 / 240;
+  }
+  @media (max-width: 55.99rem) {
+    svg { width: 7rem; }
+  }
+</style>

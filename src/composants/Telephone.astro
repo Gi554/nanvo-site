@@ -1,0 +1,20 @@
+---
+// Un simple cadre nuit autour de vrais écrans de l'application.
+// La largeur vient du parent, avec la variable --t.
+---
+
+<div class="telephone"><slot /></div>
+
+<style>
+  .telephone {
+    position: relative;
+    width: var(--t);
+    padding: calc(var(--t) * 0.032);
+    border-radius: calc(var(--t) * 0.135);
+    background: var(--nuit);
+  }
+  .telephone :global(img) {
+    width: 100%;
+    border-radius: calc(var(--t) * 0.105);
+  }
+</style>

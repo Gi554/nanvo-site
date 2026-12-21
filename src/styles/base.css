@@ -1,0 +1,90 @@
+@font-face {
+  font-family: Unbounded;
+  src: url(../polices/unbounded-latin-ext-wght-normal.woff2) format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF;
+}
+@font-face {
+  font-family: Unbounded;
+  src: url(../polices/unbounded-latin-wght-normal.woff2) format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: Onest;
+  src: url(../polices/onest-latin-ext-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF;
+}
+@font-face {
+  font-family: Onest;
+  src: url(../polices/onest-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC;
+}
+
+:root {
+  --bissap: #a80f4e;
+  --nuit: #3b0522;
+  --mais: #ffc220;
+  --palme: #00704a;
+  --ciel: #bfe0f2;
+  --dragee: #ffd3df;
+  --coton: #fff;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font: 500 1.0625rem/1.6 Onest, system-ui, sans-serif;
+  color: var(--nuit);
+  background: var(--coton);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2 { font-family: Unbounded, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.045em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4.5rem); line-height: 1.06; }
+h2 { font-size: clamp(1.75rem, 3.7vw, 3rem); line-height: 1.12; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+
+.cadre { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+.saut { position: absolute; left: -99rem; z-index: 9; background: var(--coton); padding: 0.75rem 1.25rem; }
+.saut:focus { left: 1rem; top: 1rem; }
+
+.bouton {
+  display: inline-block;
+  padding: 1.05rem 2rem;
+  border-radius: 99rem;
+  background: var(--mais);
+  color: var(--nuit);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.bouton:hover { background: var(--coton); }
+.bouton.petit { padding: 0.6rem 1.3rem; font-size: 1rem; }
+
+/* Demi-soleil de la charte, posé au bas de son parent. */
+.soleil {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  aspect-ratio: 2 / 1;
+  border-radius: 99rem 99rem 0 0;
+  background: var(--mais);
+}
+
+.pagne { height: clamp(4rem, 8vw, 6.5rem); background: url(../images/pagne.svg) 0 0 / auto 800%; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

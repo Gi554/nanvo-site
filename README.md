@@ -1,11 +1,28 @@
 # Site de présentation de Nanvo
 
-Une page qui présente l'application et propose de la télécharger. Pas de compte ni de paiement ici.
+Une page, faite avec [Astro](https://astro.build), qui présente l'application et propose de la télécharger. Pas de compte ni de paiement ici.
 
-- `index.html` : le contenu
-- `style.css` : les couleurs et polices de la charte
-- `site.js` : le changement d'écran pendant la lecture
+## Travailler dessus
 
-Pour voir le site, ouvrir `index.html` dans un navigateur.
+```sh
+npm install
+npm run dev        # voir le site pendant qu'on le modifie
+npm run verifier   # contrôler les types
+npm run build      # fabriquer le site dans dist/
+```
 
-À faire avant la mise en ligne : mettre le vrai lien Android sur le bouton `data-lien-android`.
+## Où changer quoi
+
+- Les questions et les trois étapes : `src/donnees/`
+- Chaque partie de la page : `src/composants/`
+- Les couleurs, polices et boutons de la charte : `src/styles/base.css`
+- Les écrans de l'application : `src/images/ecrans/`
+
+## Réglages au moment de fabriquer le site
+
+- `PUBLIC_LIEN_ANDROID` : le lien de téléchargement. Vide, la page écrit « Bientôt sur Android ».
+- `ADRESSE_SITE` : l'adresse du site, pour l'image de partage sur les réseaux.
+
+## Git
+
+Une branche par fonctionnalité, une PR vers `dev`, fusion par commit de fusion, puis `dev` vers `main`.

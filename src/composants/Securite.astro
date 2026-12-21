@@ -1,0 +1,51 @@
+---
+import { Image } from "astro:assets";
+import mamaAdjo from "../images/personnages/mama-adjo-epargne.webp";
+---
+
+<section id="securite" class="cadre">
+  <div class="mots">
+    <h2>Votre argent n’est pas dans le téléphone.</h2>
+    <p>
+      Téléphone perdu ou changé&nbsp;? Installez Nanvo sur le nouveau, entrez votre numéro et votre mot de passe, et
+      vous retrouvez votre épargne.
+    </p>
+    <dl>
+      <div>
+        <dt>Un code pour retirer</dt>
+        <dd>Vous choisissez un code à 4 chiffres. Il est demandé à chaque retrait.</dd>
+      </div>
+      <div>
+        <dt>Chaque retrait est vérifié</dt>
+        <dd>L’équipe Nanvo contrôle la demande, puis l’argent part sur votre numéro Mobile Money.</dd>
+      </div>
+      <div>
+        <dt>Aucun code à donner</dt>
+        <dd>Nanvo ne vous demandera jamais votre mot de passe, un code reçu par SMS ou votre code Mobile Money.</dd>
+      </div>
+    </dl>
+  </div>
+  <div class="assise" aria-hidden="true">
+    <div class="soleil"></div>
+    <Image class="mama" src={mamaAdjo} alt="" />
+  </div>
+</section>
+
+<style>
+  section { display: grid; grid-template-columns: 1.25fr 1fr; gap: 4rem; align-items: end; padding-top: 7.5rem; }
+  .mots { padding-bottom: 6rem; }
+  p { font-size: 1.2rem; margin-top: 1.4rem; max-width: 34rem; }
+  dl { margin-top: 2.8rem; max-width: 36rem; }
+  dl div { padding: 1.3rem 0; border-top: 2px solid var(--dragee); }
+  dt { font-weight: 700; font-size: 1.15rem; }
+  dd { margin-top: 0.3rem; }
+  .assise { position: relative; }
+  .soleil { width: 100%; }
+  .mama { position: relative; margin-inline: auto; width: 92%; }
+
+  @media (max-width: 55.99rem) {
+    section { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 4.5rem; }
+    .mots { padding-bottom: 2rem; }
+    .assise { width: min(100%, 30rem); margin-inline: auto; }
+  }
+</style>
