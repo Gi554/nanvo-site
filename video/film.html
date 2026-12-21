@@ -1,0 +1,226 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Film Nanvo</title>
+<!-- Ouvrir avec ?jouer pour voir le film, et &haut pour la version téléphone. -->
+<style>
+  @font-face { font-family: Unbounded; src: url(../src/polices/unbounded-latin-wght-normal.woff2); font-weight: 200 900; }
+  @font-face { font-family: Onest; src: url(../src/polices/onest-latin-wght-normal.woff2); font-weight: 100 900; }
+  :root { --bissap: #a80f4e; --nuit: #3b0522; --mais: #ffc220; --palme: #00704a; --ciel: #bfe0f2; --dragee: #ffd3df; --coton: #fff; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #222; font-family: Onest; }
+  #film { position: relative; overflow: hidden; background: var(--bissap); }
+  .plan, .plan > * { position: absolute; }
+  .plan { inset: 0; isolation: isolate; }
+  .texte { z-index: 2; font: 800 var(--corps) / 1.1 Unbounded; letter-spacing: -0.045em; }
+  .texte span { display: inline-block; overflow: hidden; padding: 0.06em 0.05em 0.2em 0; margin: -0.06em -0.05em -0.2em 0; vertical-align: top; }
+  .texte i { display: inline-block; font-style: normal; }
+  .piece { border-radius: 50%; background: var(--mais); display: grid; place-items: center; }
+  .piece::before { content: ""; position: absolute; inset: 7%; border-radius: 50%; border: 0.035em solid var(--nuit); }
+  .piece svg { width: 40%; }
+  .telephone { border-radius: 42px; background: var(--nuit); padding: 10px; }
+  .telephone div { position: relative; overflow: hidden; border-radius: 33px; height: 100%; }
+  .telephone img { position: absolute; width: 100%; }
+  .visage { border-radius: 50%; overflow: hidden; }
+  .visage img { position: absolute; }
+  .nombre { font: 800 1em/1 Unbounded; letter-spacing: -0.045em; text-align: center; white-space: nowrap; }
+</style>
+<div id="film"></div>
+<script>
+  const param = new URLSearchParams(location.search);
+  const haut = param.has("haut");
+  const [L, H] = haut ? [720, 900] : [1280, 720];
+  const INFO = { w: L, h: H, d: 15 };
+  const film = document.getElementById("film");
+  Object.assign(film.style, { width: L + "px", height: H + "px" });
+  film.style.setProperty("--corps", haut ? "62px" : "76px");
+
+  // Où vont le texte et l'image, selon le format.
+  const T = haut ? { x: 52, y: 64, w: 620 } : { x: 76, y: 360, w: 640 };
+  const C = haut ? { x: 360, y: 590 } : { x: 930, y: 366 };
+
+  // --- Petits outils -------------------------------------------------------
+  const borne = (x) => Math.min(1, Math.max(0, x));
+  const de = (t, debut, duree) => borne((t - debut) / duree);
+  const sort = (x) => 1 - Math.pow(1 - x, 4);
+  const glisse = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const ressort = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.cos(x * Math.PI * 2.6) * Math.pow(1 - x, 2.4));
+  const rebond = (x) => {
+    const n = 7.5625, d = 2.75;
+    if (x < 1 / d) return n * x * x;
+    if (x < 2 / d) return n * (x -= 1.5 / d) * x + 0.75;
+    if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + 0.9375;
+    return n * (x -= 2.625 / d) * x + 0.984375;
+  };
+  const entre = (a, b, p) => a + (b - a) * p;
+
+  const cree = (parent, classe = "", html = "", style = {}) => {
+    const e = document.createElement("div");
+    e.className = classe;
+    e.innerHTML = html;
+    Object.assign(e.style, style);
+    parent.append(e);
+    return e;
+  };
+  const LETTRE_N = "M0 240V0H120A120 120 0 0 1 240 120V240H176V120A56 56 0 0 0 64 120V240Z";
+  const piece = (parent, taille) =>
+    cree(parent, "piece", `<svg viewBox="0 0 240 240"><path d="${LETTRE_N}" fill="#3b0522"/></svg>`, {
+      width: taille + "px", height: taille + "px", left: -taille / 2 + "px", top: -taille / 2 + "px", fontSize: taille + "px",
+    });
+  const pose = (e, x, y, echelle = 1, tour = 0) =>
+    (e.style.transform = `translate(${x}px,${y}px) rotate(${tour}deg) scale(${echelle})`);
+  const titre = (plan, lignes, couleur, place = T) => {
+    const e = cree(plan, "texte", lignes.map((l) => l.split(" ").map((m) => `<span><i>${m}</i></span>`).join(" ")).join("<br>"), {
+      left: place.x + "px", top: place.y + "px", width: place.w + "px", color: couleur, transform: haut ? "" : "translateY(-52%)",
+    });
+    const mots = [...e.querySelectorAll("i")];
+    return (t, debut) =>
+      mots.forEach((m, i) => (m.style.transform = `translateY(${entre(125, 0, sort(de(t, debut + i * 0.09, 0.7)))}%)`));
+  };
+  // Un plan s'ouvre en rond, depuis un point.
+  const ouvre = (plan, t, debut, x, y, depart = 0) => {
+    const p = glisse(de(t, debut, 0.75));
+    plan.style.display = t < debut ? "none" : "";
+    plan.style.clipPath = p >= 1 ? "" : `circle(${entre(depart, Math.hypot(L, H), p)}px at ${x}px ${y}px)`;
+  };
+
+  const plan = (fond) => cree(film, "plan", "", { background: `var(--${fond})` });
+
+  // --- 1. Une pièce tombe ---------------------------------------------------
+  const A = plan("bissap");
+  const mots1 = titre(A, haut ? ["Un jour,", "une pièce."] : ["Un jour,", "une pièce."], "#fff");
+  const p1 = piece(A, 250);
+  p1.style.zIndex = 3;
+
+  // --- 2. On la pose avec le téléphone --------------------------------------
+  const B = plan("mais");
+  const mots2 = titre(B, haut ? ["Dès 100 FCFA,", "avec Mobile", "Money."] : ["Dès", "100 FCFA,", "avec Mobile", "Money."], "#3b0522");
+  const TW = haut ? 330 : 306, TH = TW * 2.0;
+  const tel = cree(B, "telephone", "<div><img src=images/poser-avant.webp><img class=apres src=images/poser-apres.webp></div>", {
+    width: TW + "px", height: TH + "px", left: -TW / 2 + "px", top: 0,
+  });
+  const telApres = tel.querySelector(".apres");
+  const doigt = cree(B, "", "", { width: "70px", height: "70px", left: "-35px", top: "-35px", borderRadius: "50%", background: "#3b0522" });
+  const telY = haut ? 320 : 54;
+  const appui = { x: C.x - TW * 0.235, y: telY + 10 + (TW - 20) * 0.99 };
+
+  // --- 3. Elle s'ajoute aux autres ------------------------------------------
+  const D = plan("ciel");
+  const mots3 = titre(D, haut ? ["Votre épargne", "grandit."] : ["Votre", "épargne", "grandit."], "#3b0522");
+  const AW = 440, AH = 500, ax = C.x - AW / 2, ay = H - AH;
+  const mama = cree(D, "", "<img src=images/mama-adjo-sourire.webp width=250>", { left: 0, top: 0 });
+  const trajet = `M46 ${AH + 10}V${AW / 2}A${AW / 2 - 46} ${AW / 2 - 46} 0 0 1 ${AW - 46} ${AW / 2}V${AH + 10}`;
+  const arche = cree(D, "", `<svg width="${AW}" height="${AH}" style="display:block">
+      <path d="M0 ${AH}V${AW / 2}A${AW / 2} ${AW / 2} 0 0 1 ${AW} ${AW / 2}V${AH}Z" fill="#a80f4e"/>
+      <path d="${trajet}" fill="none" stroke="#3b0522" stroke-width="36"/>
+      <path class="jauge" d="${trajet}" fill="none" stroke="#ffc220" stroke-width="36" pathLength="100" stroke-dasharray="100 200"/></svg>`, { left: 0, top: 0 });
+  const jauge = arche.querySelector(".jauge");
+  const somme = cree(D, "nombre", "", { left: ax + "px", width: AW + "px", top: ay + 205 + "px", color: "#fff", fontSize: "62px" });
+  const unite = cree(D, "", "FCFA", { left: ax + "px", width: AW + "px", top: ay + 285 + "px", color: "#ffc220", font: "700 28px Onest", textAlign: "center" });
+  const pieces3 = [0, 1, 2, 3, 4].map(() => piece(D, 74));
+
+  // --- 4. La tontine tourne -------------------------------------------------
+  const E = plan("palme");
+  const mots4 = titre(E, haut ? ["Et la tontine", "tourne."] : ["Et la", "tontine", "tourne."], "#fff");
+  const R = haut ? 222 : 236, cy4 = haut ? 580 : 360;
+  cree(E, "", "", { left: C.x - R + "px", top: cy4 - R + "px", width: 2 * R + "px", height: 2 * R + "px", borderRadius: "50%", border: "5px solid #ffffff44" });
+  const gens = [["mama-adjo", "#ffd3df", 1.12], ["koffi", "#bfe0f2", 1.04], ["senan", "#ffd3df", 0.97], ["afi", "#bfe0f2", 1.02], ["dossou", "#ffd3df", 1.08], ["rachidatou", "#bfe0f2", 0.92]].map(([n, fond, f]) => {
+    const d = 138, h = d * 1.42, e = cree(E, "visage", `<img src=images/${n}-sourire.webp height=${h} style="left:${d / 2 - (h * f) / 2}px;top:${d * 0.06}px">`, {
+      width: d + "px", height: d + "px", left: -d / 2 + "px", top: -d / 2 + "px", background: fond, border: "5px solid #fff",
+    });
+    return e;
+  });
+  const pieces4 = gens.map(() => piece(E, 46));
+  const pot = cree(E, "piece", "", { width: "190px", height: "190px", left: "-95px", top: "-95px", fontSize: "190px" });
+  const potTexte = cree(pot, "nombre", "30 000<div style='font:700 20px Onest;letter-spacing:0;margin-top:8px'>FCFA</div>", { fontSize: "28px", color: "#3b0522" });
+
+  // --- 5. Nanvo -------------------------------------------------------------
+  const F = plan("bissap");
+  const soleilR = haut ? 345 : 365;
+  const soleil = cree(F, "", "", { width: 2 * soleilR + "px", height: soleilR + "px", borderRadius: `${soleilR}px ${soleilR}px 0 0`, background: "#ffc220", left: L / 2 - soleilR + "px", top: H - soleilR + "px" });
+  const TRW = haut ? 712 : 760;
+  const troupe = cree(F, "", `<img src=../src/images/personnages/troupe.webp width=${TRW} style="display:block">`, { left: L / 2 - TRW / 2 + "px", top: H - (TRW * 508) / 1080 + "px" });
+  const LW = haut ? 580 : 560, LY = haut ? 175 : 72;
+  const lettres = [LETTRE_N, "M500 0V240H380A120 120 0 0 1 380 0ZM380 64A56 56 0 0 0 380 176A56 56 0 0 0 380 64Z", "M520 240V0H640A120 120 0 0 1 760 120V240H696V120A56 56 0 0 0 584 120V240Z", "M766 0H838L886 138L934 0H1006L919 240H853Z", "M1132 0A120 120 0 0 1 1132 240A120 120 0 0 1 1132 0ZM1132 64A56 56 0 0 0 1132 176A56 56 0 0 0 1132 64Z"];
+  const logo = cree(F, "", `<svg viewBox="0 0 1252 240" width="${LW}" style="overflow:visible;display:block"><defs><clipPath id="c"><rect x="-10" y="-10" width="1272" height="252"/></clipPath></defs><g clip-path="url(#c)">${lettres.map((d) => `<path d="${d}" fill="#fff" fill-rule="evenodd"/>`).join("")}</g><circle cx="120" cy="200" r="40" fill="#ffc220"/></svg>`, { left: L / 2 - LW / 2 + "px", top: LY + "px" });
+  const traits = [...logo.querySelectorAll("path")], point = logo.querySelector("circle");
+  const slogan = cree(F, "", "Un jour, une pièce. Une vie tranquille.", { left: 0, width: L + "px", top: LY + LW * 0.192 + 26 + "px", textAlign: "center", color: "#fff", font: `600 ${haut ? 34 : 33}px Onest` });
+
+  // --- Le film, à l'instant t ------------------------------------------------
+  window.renderAt = (t) => {
+    // 1
+    A.style.display = t < 3.6 ? "" : "none";
+    mots1(t, 0.25);
+    const solY = haut ? 610 : 380;
+    const chute = rebond(de(t, 0.7, 1.15));
+    const elan = glisse(de(t, 2.25, 0.3));
+    pose(p1, C.x, entre(-200, solY, chute), 1 - 0.12 * elan, entre(-160, 0, sort(de(t, 0.7, 1.25))));
+
+    // 2
+    ouvre(B, t, 2.55, C.x, solY, 105);
+    mots2(t, 2.95);
+    pose(tel, C.x, entre(H + 40, telY, sort(de(t, 2.95, 0.9))));
+    const tape = de(t, 4.45, 0.3);
+    const vient = sort(de(t, 3.95, 0.5));
+    doigt.style.opacity = 0.55 * vient * (1 - de(t, 5.0, 0.25));
+    pose(doigt, entre(appui.x + 120, appui.x, vient), entre(appui.y + 190, appui.y, vient), 1 - 0.28 * Math.sin(tape * Math.PI));
+    telApres.style.opacity = t >= 4.6 ? 1 : 0;
+
+    // 3
+    ouvre(D, t, 5.35, appui.x, appui.y);
+    mots3(t, 5.75);
+    const monte = sort(de(t, 5.65, 0.8));
+    pose(arche, ax, entre(H, ay, monte));
+    const coucou = ressort(de(t, 6.35, 1.0));
+    pose(mama, ax + AW - 222, entre(ay + 200, ay - 98, coucou), 1, 6);
+    let gagne = 0;
+    pieces3.forEach((e, i) => {
+      const d = 6.3 + i * 0.34, p = de(t, d, 0.5);
+      gagne += sort(de(t, d + 0.42, 0.3));
+      e.style.display = p > 0 && p < 1 ? "" : "none";
+      pose(e, ax + 46 + 40 * (1 - p), entre(haut ? 200 : -60, ay + 150, p * p), (haut ? sort(de(p, 0, 0.35)) : 1) - 0.45 * de(p, 0.75, 0.25), p * 220);
+    });
+    const part = gagne / 5;
+    jauge.style.strokeDashoffset = 100 - 74 * part;
+    somme.textContent = (Math.round((12500 * part) / 500) * 500).toLocaleString("fr-FR").replace(/\s/g, " ");
+    const pulse = 1 + 0.045 * Math.sin(Math.PI * borne((gagne % 1) * 1.0));
+    somme.style.transform = `translateY(${entre(H - ay, 0, monte)}px) scale(${pulse})`;
+    unite.style.transform = `translateY(${entre(H - ay, 0, monte)}px)`;
+
+    // 4
+    ouvre(E, t, 8.85, C.x, ay + 235);
+    mots4(t, 9.25);
+    const tour = entre(-60, 0, sort(de(t, 9.1, 1.2))) + 60 * glisse(de(t, 10.95, 0.8));
+    const place = (i) => { const a = ((-90 + i * 60 + tour) * Math.PI) / 180; return [C.x + R * Math.cos(a), cy4 + R * Math.sin(a)]; };
+    gens.forEach((e, i) => {
+      const elu = i === 5 ? sort(de(t, 11.35, 0.4)) : i === 0 ? 1 - sort(de(t, 10.95, 0.4)) : 0;
+      pose(e, ...place(i), ressort(de(t, 9.2 + i * 0.07, 0.8)) * (0.93 + 0.16 * elu * de(t, 10.0, 0.3)));
+    });
+    pieces4.forEach((e, i) => {
+      const p = glisse(de(t, 10.05 + i * 0.07, 0.5)), [x, y] = place(i);
+      e.style.display = p > 0 && p < 1 ? "" : "none";
+      pose(e, entre(x, C.x, p), entre(y, cy4, p), 1, p * 180);
+    });
+    const plein = ressort(de(t, 10.45, 0.8));
+    const [ex, ey] = place(5), gx = ex + 56, gy = ey + 52;
+    const don = glisse(de(t, 11.75, 0.55));
+    pose(pot, entre(C.x, gx, don), entre(cy4, gy, don), Math.max(0, plein) * (1 - 0.62 * don));
+    potTexte.style.opacity = 1 - de(don, 0.2, 0.3);
+
+    // 5
+    ouvre(F, t, 12.2, gx, gy, 0);
+    const part5 = glisse(de(t, 14.5, 0.5));
+    soleil.style.transform = `translateY(${entre(soleilR + 10, 0, sort(de(t, 12.55, 0.9))) + part5 * (soleilR + 40)}px)`;
+    troupe.style.transform = `translateY(${entre(400, 0, sort(de(t, 12.65, 0.9))) + part5 * 440}px)`;
+    traits.forEach((e, i) => e.setAttribute("transform", `translate(0 ${entre(270, 0, sort(de(t, 12.6 + i * 0.06, 0.65)))})`));
+    point.setAttribute("cy", entre(-420, 200, rebond(de(t, 12.95, 0.75))));
+    point.style.opacity = t > 12.95 ? 1 : 0;
+    logo.style.transform = `translateY(${-part5 * 460}px)`;
+    slogan.style.opacity = sort(de(t, 13.2, 0.5));
+    slogan.style.transform = `translateY(${entre(18, 0, sort(de(t, 13.2, 0.6))) - part5 * 460}px)`;
+  };
+  renderAt(0);
+  if (param.has("jouer")) {
+    const image = (ms) => { renderAt((ms / 1000) % INFO.d); requestAnimationFrame(image); };
+    requestAnimationFrame(image);
+  }
+</script>
