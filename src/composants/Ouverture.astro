@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import accueil from "../images/ecrans/accueil.webp";
+import koffi from "../images/personnages/koffi-sourire.webp";
+import rachidatou from "../images/personnages/rachidatou-sourire.webp";
+import Logo from "./Logo.astro";
+import Telephone from "./Telephone.astro";
+---
+
+<div class="ouverture">
+  <header class="cadre">
+    <a href="#" aria-label="Nanvo, haut de page"><Logo /></a>
+    <nav aria-label="Menu">
+      <a class="discret" href="#application">L’application</a>
+      <a class="discret" href="#securite">Sécurité</a>
+      <a class="discret" href="#questions">Questions</a>
+      <a class="bouton petit" href="#telecharger">Télécharger</a>
+    </nav>
+  </header>
+
+  <main id="contenu" class="cadre">
+    <div class="mots">
+      <h1>Un jour, une&nbsp;pièce. Une vie tranquille.</h1>
+      <p>
+        Nanvo est l’application pour mettre de côté chaque jour avec Mobile Money, dès 100&nbsp;FCFA, et pour suivre
+        vos tontines.
+      </p>
+      <a class="bouton" href="#telecharger">Télécharger l’application</a>
+    </div>
+    <div class="scene">
+      <div class="soleil" aria-hidden="true"></div>
+      <Image class="gauche" src={koffi} alt="" loading="eager" />
+      <Image class="droite" src={rachidatou} alt="" loading="eager" />
+      <div class="appareil">
+        <Telephone>
+          <Image
+            src={accueil}
+            widths={[360, 720]}
+            sizes="19rem"
+            loading="eager"
+            fetchpriority="high"
+            alt="Accueil de l’application : l’épargne en grand, dans une arche, et le bouton Poser."
+          />
+        </Telephone>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="pagne" aria-hidden="true"></div>
+
+<style>
+  .ouverture { background: var(--bissap); color: var(--coton); overflow: clip; }
+
+  header { display: flex; align-items: center; justify-content: space-between; min-height: 5.5rem; }
+  nav { display: flex; align-items: center; gap: 2rem; }
+  .discret { text-decoration: none; font-weight: 600; }
+  .discret:hover { color: var(--mais); }
+
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+  .mots { padding-block: 3rem 5rem; }
+  .mots p { margin: 1.6rem 0 2.2rem; max-width: 30rem; font-size: 1.25rem; }
+
+  .scene { position: relative; align-self: end; height: 36rem; }
+  .soleil { width: 118%; }
+  .appareil { --t: 19rem; position: relative; z-index: 1; width: var(--t); margin-inline: auto; }
+  .gauche, .droite { position: absolute; bottom: 0; z-index: 2; }
+  .gauche { left: -2.2rem; width: 13.5rem; }
+  .droite { right: -2.2rem; width: 12.6rem; }
+
+  @media (max-width: 55.99rem) {
+    .discret { display: none; }
+    header { min-height: 4.75rem; }
+    main { grid-template-columns: 1fr; gap: 1.5rem; }
+    .mots { padding-block: 1.75rem 1rem; }
+    .mots p { font-size: 1.125rem; }
+    .scene { height: 28rem; width: min(100%, 27rem); margin-inline: auto; }
+    .appareil { --t: 14.5rem; }
+    .gauche { left: -1rem; width: 9rem; }
+    .droite { right: -1rem; width: 8.4rem; }
+  }
+</style>

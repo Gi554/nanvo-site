@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import { etapes } from "../donnees/etapes";
+import Telephone from "./Telephone.astro";
+---
+
+<section id="application" data-fond="mais" aria-label="Ce que fait l’application">
+  <div class="cadre">
+    <div class="colle" aria-hidden="true">
+      <Telephone>
+        {
+          etapes.map((e, i) => (
+            <Image class:list={["ecran", { vu: i === 0 }]} src={e.ecran} widths={[360, 720]} sizes="20rem" alt="" />
+          ))
+        }
+      </Telephone>
+    </div>
+    <div class="pas">
+      {
+        etapes.map((e) => (
+          <article data-fond={e.fond}>
+            <h2>{e.titre}</h2>
+            <p>{e.texte}</p>
+            <div class="appareil">
+              <Telephone>
+                <Image src={e.ecran} widths={[360, 720]} sizes="17rem" alt={e.description} />
+              </Telephone>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Le fond et l'écran du téléphone suivent le texte que l'on lit.
+  const histoire = document.querySelector<HTMLElement>("#application")!;
+  const pas = [...histoire.querySelectorAll<HTMLElement>("article")];
+  const ecrans = [...histoire.querySelectorAll(".ecran")];
+
+  const suivre = new IntersectionObserver(
+    (entrees) => {
+      for (const { isIntersecting, target } of entrees) {
+        if (!isIntersecting) continue;
+        const rang = pas.indexOf(target as HTMLElement);
+        histoire.dataset.fond = pas[rang].dataset.fond;
+        ecrans.forEach((ecran, i) => ecran.classList.toggle("vu", i === rang));
+      }
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  pas.forEach((article) => suivre.observe(article));
+</script>
+
+<style>
+  [data-fond="mais"] { --fond: var(--mais); --encre: var(--nuit); }
+  [data-fond="ciel"] { --fond: var(--ciel); --encre: var(--nuit); }
+  [data-fond="palme"] { --fond: var(--palme); --encre: var(--coton); }
+  p { margin-top: 1.4rem; font-size: 1.2rem; max-width: 31rem; }
+
+  /* Grand écran : un seul téléphone reste en place, le texte défile à côté. */
+  @media (min-width: 56rem) {
+    section { background: var(--fond); color: var(--encre); transition: background-color 0.6s, color 0.6s; }
+    .cadre { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; }
+    .colle { --t: min(20rem, 40vh); position: sticky; top: 0; height: 100vh; display: grid; place-items: center; }
+    .ecran { opacity: 0; transition: opacity 0.45s; }
+    .ecran + .ecran {
+      position: absolute;
+      inset: calc(var(--t) * 0.032);
+      width: calc(100% - var(--t) * 0.064);
+    }
+    .ecran.vu { opacity: 1; }
+    article { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; color: var(--encre); }
+    .appareil { display: none; }
+  }
+
+  /* Téléphone et tablette : chaque texte a son écran dessous. */
+  @media (max-width: 55.99rem) {
+    .colle { display: none; }
+    .cadre { width: 100%; }
+    article { background: var(--fond); color: var(--encre); padding: 4rem 1.25rem 0; height: 47rem; overflow: clip; }
+    p { font-size: 1.125rem; }
+    .appareil { --t: 17rem; width: var(--t); margin: 2.2rem auto 0; }
+  }
+</style>

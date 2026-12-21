@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import troupe from "../images/personnages/troupe.webp";
+
+const lienAndroid = import.meta.env.PUBLIC_LIEN_ANDROID;
+---
+
+<section id="telecharger">
+  <div class="cadre">
+    <div class="mots">
+      <h2>Votre première pièce vous attend.</h2>
+      <p>Installez Nanvo, créez votre compte avec votre numéro, et commencez avec 100&nbsp;FCFA.</p>
+      <div class="choix">
+        {
+          lienAndroid ? (
+            <>
+              <a class="bouton nuit" href={lienAndroid}>Télécharger pour Android</a>
+              <span>iPhone&nbsp;: bientôt</span>
+            </>
+          ) : (
+            <span>Bientôt sur Android, puis sur iPhone.</span>
+          )
+        }
+      </div>
+    </div>
+    <Image src={troupe} alt="" />
+  </div>
+</section>
+<div class="pagne" aria-hidden="true"></div>
+
+<style>
+  section { background: var(--mais); }
+  .cadre { display: grid; grid-template-columns: 1fr 1.05fr; gap: 3rem; align-items: end; padding-top: 5rem; }
+  .mots { padding-bottom: 5rem; }
+  p { margin: 1.3rem 0 2rem; font-size: 1.2rem; max-width: 28rem; }
+  .choix { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; font-weight: 700; }
+  .nuit { background: var(--nuit); color: var(--coton); }
+  .nuit:hover { background: var(--bissap); }
+
+  @media (max-width: 55.99rem) {
+    .cadre { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 4rem; }
+    .mots { padding-bottom: 1rem; }
+  }
+</style>
