@@ -1,0 +1,53 @@
+---
+import Logo from "../composants/Logo.astro";
+import Pied from "../composants/Pied.astro";
+import { misAJour } from "../donnees/responsable";
+import Page from "./Page.astro";
+
+interface Props {
+  titre: string;
+  description: string;
+}
+const { titre, description } = Astro.props;
+---
+
+<Page titre={`${titre} | Nanvo`} description={description}>
+  <header>
+    <div class="cadre">
+      <a href="/" aria-label="Nanvo, page d’accueil"><Logo /></a>
+      <h1>{titre}</h1>
+      <p><slot name="chapeau" /></p>
+    </div>
+  </header>
+  <main id="contenu">
+    <slot />
+    <p class="date">Mis à jour le {misAJour}.</p>
+  </main>
+  <Pied />
+</Page>
+
+<style>
+  header { background: var(--bissap); color: var(--coton); }
+  header .cadre { padding-block: 1.75rem 3.5rem; }
+  header a { display: inline-block; }
+  h1 { margin-top: 3.5rem; font-size: clamp(2rem, 4.6vw, 3.5rem); }
+  header p { margin-top: 1.2rem; max-width: 38rem; font-size: 1.2rem; }
+
+  main { width: min(100% - 2.5rem, 44rem); margin-inline: auto; padding-block: 1rem 5rem; }
+  main :global(h2) { margin-top: 3.25rem; font-size: clamp(1.4rem, 2.6vw, 1.85rem); }
+  main :global(p), main :global(ul), main :global(ol), main :global(dl) { margin-top: 1rem; }
+  main :global(li + li) { margin-top: 0.5rem; }
+  main :global(ul), main :global(ol) { padding-left: 1.4rem; }
+  main :global(li::marker) { color: var(--bissap); font-weight: 700; }
+  main :global(dl div) { padding: 1.1rem 0; border-top: 2px solid var(--dragee); }
+  main :global(dt) { font-weight: 700; }
+  main :global(dd) { margin: 0.2rem 0 0; }
+  main :global(a) { color: var(--bissap); font-weight: 700; }
+  main .date { margin-top: 3.5rem; font-size: 0.95rem; }
+
+  @media (max-width: 55.99rem) {
+    h1 { margin-top: 2.25rem; }
+    header .cadre { padding-block: 1.25rem 2.5rem; }
+    main :global(h2) { margin-top: 2.5rem; }
+  }
+</style>
